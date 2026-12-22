@@ -1,0 +1,26 @@
+.combos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.combo, .combo figure { display: flex; align-items: center; justify-content: center; }
+.combo { background: white; border-radius: 20px; padding: 14px 4px; gap: 7px; }
+.combo figure { flex-direction: column; margin: 0; text-align: center; font-size: 15px; }
+.combo img { width: 54px; transition: transform .2s; }
+.combo img:hover { transform: translateY(-6px) scale(1.12); }
+.combo small { display: block; font-size: 13px; }
+dialog { position: fixed; margin: auto; width: min(460px,94%); padding: 28px; border: 0; border-radius: 20px; color: inherit; }
+dialog::backdrop { background: #132f2866; }
+dialog p { overflow-wrap: anywhere; white-space: pre-line; }
+@media(max-width: 1000px) { .combos { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width: 700px) { .combos { grid-template-columns: 1fr; gap: 12px; } }
+@media(max-width: 600px) {
+    .combo figure { font-size: 13px; }
+    .combo small { font-size: 11px; }
+}
+.combo, .combo figure { min-width: 0; }
+.combo img { max-width: 100%; }
+@media (max-width: 380px) {
+    .combo { gap: 3px; }
+    .combo figure { font-size: 12px; }
+}

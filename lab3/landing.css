@@ -1,6 +1,0 @@
-body { background: #fcfaf4; color: #233d34; font-family: Nunito, Arial, sans-serif; }
-.hero { min-height: 360px; max-height: 500px; object-fit: cover; }
-.btn-success, .call { background-color: #235d46; border: 0; }
-strong, .brand { color: #b74028; }
-a { color: inherit; }
-@media (max-width: 767px) { .hero { min-height: 0; height: 245px; } }

@@ -1,0 +1,50 @@
+.dishes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.dish {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 40px;
+    background: white;
+    border-radius: 35px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
+}
+.dish:hover, .dish.selected { border-color: #236043; }
+.dish img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 35px; }
+.dish p { margin: 0 0 8px; font-size: 21px; }
+.dish .price { margin-top: 16px; font-size: 23px; font-weight: 800; }
+.dish .weight { margin-top: auto; color: gray; font-size: 17px; }
+button {
+    font: bold 16px "Nunito", Arial, sans-serif;
+    background: #f1eee9;
+    color: #254637;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 30px;
+    cursor: pointer;
+}
+.dish button { margin-top: 10px; }
+button:hover, .dish:hover button, .selected button {
+    background: #236043;
+    color: white;
+}
+
+@media(max-width: 800px) { .dishes { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width: 600px) {
+    .dishes { grid-template-columns: 1fr; }
+    .dish { padding: 26px; }
+}
+.dishes, .dish { min-width: 0; }
+
+/* Фильтры */
+.filters { margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 5px; }
+.filters button { padding: 9px 14px; background: transparent; color: #246341; }
+.filters .active, .filters button:hover { background: #dbead6; }
+[hidden] { display: none !important; }
+@media (max-width: 600px) {
+    .filters { justify-content: center; }
+}

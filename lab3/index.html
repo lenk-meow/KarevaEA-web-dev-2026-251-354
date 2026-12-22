@@ -3,162 +3,78 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Собрать ланч | Обеденная</title>
+        <title>О нас | Обеденная</title>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap">
-        <link rel="stylesheet" href="style.css">
-        <link rel="stylesheet" href="lunch.css">
-        <script defer src="menu.js"></script>
-        <script defer src="dishes.js"></script>
-        <script defer src="display.js"></script>
-        <script defer src="filters.js"></script>
-        <script defer src="validate.js"></script>
-        <script defer src="order-page.js"></script>
-        <script defer src="order.js"></script>
+        <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
         <header>
-            <h1>Обед<span>енная</span>
-            </h1>
+            <h1>Обед<span>енная</span></h1>
             <nav>
-                <a href="landing.html">О нас</a>
-                <a class="active" aria-current="page" href="index.html">Собрать ланч</a>
-                <a href="order.html">Оформить заказ</a>
-                <a href="orders.html">Заказы</a>
+                <a class="active" aria-current="page" href="index.html">О нас</a>
+                <a href="lunch.html">Собрать ланч</a>
                 <a href="#footer">Контакты</a>
             </nav>
         </header>
         <main>
-            <section>
-                <h2>Варианты ланча</h2>
-                <div class="combos">
-                    <div class="combo">
-                        <figure>
-                            <img src="img/soup.png" alt="">
-                            <figcaption>Суп</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="img/main.png" alt="">
-                            <figcaption>Главное блюдо</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="img/salad.png" alt="">
-                            <figcaption>Салат</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="img/drink.png" alt="">
-                            <figcaption>Напиток</figcaption>
-                        </figure>
-                    </div>
-                    <div class="combo">
-                        <figure>
-                            <img src="img/soup.png" alt="">
-                            <figcaption>Суп</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="img/main.png" alt="">
-                            <figcaption>Главное блюдо</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="img/drink.png" alt="">
-                            <figcaption>Напиток</figcaption>
-                        </figure>
-                    </div>
-                    <div class="combo">
-                        <figure>
-                            <img src="img/soup.png" alt="">
-                            <figcaption>Суп</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="img/salad.png" alt="">
-                            <figcaption>Салат</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="img/drink.png" alt="">
-                            <figcaption>Напиток</figcaption>
-                        </figure>
-                    </div>
-                    <div class="combo">
-                        <figure>
-                            <img src="img/main.png" alt="">
-                            <figcaption>Главное блюдо</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="img/salad.png" alt="">
-                            <figcaption>Салат</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="img/drink.png" alt="">
-                            <figcaption>Напиток</figcaption>
-                        </figure>
-                    </div>
-                    <div class="combo">
-                        <figure>
-                            <img src="img/main.png" alt="">
-                            <figcaption>Главное блюдо</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="img/drink.png" alt="">
-                            <figcaption>Напиток</figcaption>
-                        </figure>
-                    </div>
-                    <div class="combo">
-                        <figure>
-                            <img src="img/desert.png" alt="">
-                            <figcaption>Десерт<small>Можно добавить к любому ланчу</small>
-                            </figcaption>
-                        </figure>
-                    </div>
-                </div>
+            <section class="about">
+                <h2>О нас</h2>
+                <img class="cover" src="images/lunch.jpg" alt="На столе разложены порции горячих блюд и салатов">
+                <p>«Обеденная» готовит бизнес-ланчи и развозит их по Москве. Выбирайте суп, горячее и напиток на свой вкус. Если до обеда ещё далеко, укажите удобное время доставки.</p>
             </section>
             <section>
-                <h2>Выберите суп</h2>
-                <div class="filters">
-                    <button type="button" data-kind="fish">Рыбный</button>
-                    <button type="button" data-kind="meat">Мясной</button>
-                    <button type="button" data-kind="veg">Вегетарианский</button>
-                </div>
-                <div class="dishes" id="soup"></div>
+                <h2>Почему выбирают нас</h2>
+                <ul>
+                    <li>Готовим утром из свежих продуктов.</li>
+                    <li>Упаковываем горячее и холодное отдельно.</li>
+                    <li>Привозим в офис или домой к началу перерыва.</li>
+                </ul>
             </section>
             <section>
-                <h2>Выберите главное блюдо</h2>
-                <div class="filters">
-                    <button type="button" data-kind="fish">Рыбное</button>
-                    <button type="button" data-kind="meat">Мясное</button>
-                    <button type="button" data-kind="veg">Вегетарианское</button>
-                </div>
-                <div class="dishes" id="main"></div>
+                <h2>Чаще всего заказывают</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Блюдо</th>
+                            <th>Порция</th>
+                            <th>Цена</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Лазанья с мясом</td>
+                            <td>310 г</td>
+                            <td>385₽</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Грибной суп-пюре</td>
+                            <td>330 г</td>
+                            <td>185₽</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Рыбная котлета с рисом</td>
+                            <td>280 г</td>
+                            <td>320₽</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Гаспачо</td>
+                            <td>350 г</td>
+                            <td>195₽</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Апельсиновый сок</td>
+                            <td>300 мл</td>
+                            <td>120₽</td>
+                        </tr>
+                    </tbody>
+                </table>
             </section>
-            <section>
-                <h2>Выберите салат или стартер</h2>
-                <div class="filters">
-                    <button type="button" data-kind="fish">Рыбный</button>
-                    <button type="button" data-kind="meat">Мясной</button>
-                    <button type="button" data-kind="veg">Вегетарианский</button>
-                </div>
-                <div class="dishes" id="salad"></div>
-            </section>
-            <section>
-                <h2>Выберите напиток</h2>
-                <div class="filters">
-                    <button type="button" data-kind="cold">Холодный</button>
-                    <button type="button" data-kind="hot">Горячий</button>
-                </div>
-                <div class="dishes" id="drink"></div>
-            </section>
-            <section>
-                <h2>Выберите десерт</h2>
-                <div class="filters">
-                    <button type="button" data-kind="small">Маленькая порция</button>
-                    <button type="button" data-kind="medium">Средняя порция</button>
-                    <button type="button" data-kind="large">Большая порция</button>
-                </div>
-                <div class="dishes" id="dessert"></div>
-            </section>
-            <div class="bar" hidden>
-                <strong></strong>
-                <span></span>
-                <a class="go">Перейти к оформлению</a>
-            </div>
         </main>
         <footer id="footer">
             <p>Москва · ежедневно с 7:00 до 23:00   <a href="tel:+74950000000">+7 (495) 000-00-00</a>

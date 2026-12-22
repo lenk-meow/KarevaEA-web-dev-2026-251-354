@@ -1,0 +1,21 @@
+.checkout { width: min(860px, 92%); margin: 0 auto; padding-bottom: 45px; }
+.checkout h2 { text-align: center; }
+#checkout { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
+label, legend { display: block; margin: 12px 0 4px; }
+input:not([type=checkbox],[type=radio]), select, textarea {
+    font: inherit;
+    width: 100%;
+    background: white;
+    border: 1px solid #aebdb4;
+    border-radius: 8px;
+    padding: 9px;
+}
+input { accent-color: #235d46; }
+fieldset { margin: 16px 0; padding: 0; border: none; }
+textarea { min-height: 120px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+button[type=submit] { background: #236043; color: white; }
+button[type=submit]:hover { background: #163d2b; }
+@media (max-width: 700px) {
+    #checkout { grid-template-columns: 1fr; gap: 12px; }
+}

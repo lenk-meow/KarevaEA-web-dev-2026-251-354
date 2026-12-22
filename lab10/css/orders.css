@@ -1,0 +1,4 @@
+.close { position: absolute; top: 8px; right: 8px; padding: 5px 12px; }
+.scroll { overflow: auto; }
+#history button { padding: 6px 12px; margin: 2px; }
+.error { color: #903e28; }

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>О нас | Обеденная</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap">
+        <link rel="stylesheet" href="css/bootstrap.css">
+        <link rel="stylesheet" href="css/landing.css">
+    </head>
+    <body>
+        <header class="container py-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <a class="fs-3 fw-bold text-decoration-none" href="index.html">Обед<span class="brand">енная</span>
+            </a>
+            <nav class="d-flex flex-wrap gap-3">
+                <a href="lunch.html">Собрать ланч</a>
+                <a href="orders.html">Заказы</a>
+                <a href="#footer">Контакты</a>
+            </nav>
+        </header>
+        <main class="container">
+            <section class="row align-items-center g-4 py-4">
+                <div class="col-md-5">
+                    <strong class="text-uppercase">Бизнес-ланчи в Москве</strong>
+                    <h1 class="display-3 fw-bold my-3">Обеденная</h1>
+                    <p class="lead">Обед на ваш вкус и по вашему расписанию. Выберите блюда, а мы привезём их к началу перерыва.</p>
+                    <a href="lunch.html" class="btn btn-success btn-lg rounded-pill px-4">Собрать ланч</a>
+                </div>
+                <div class="col-md-7">
+                    <img class="hero w-100 rounded-5" src="images/lunch.jpg" alt="Готовые обеды в контейнерах">
+                </div>
+            </section>
+            <section class="py-5">
+                <h2 class="fw-bold mb-4">Как всё устроено</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <h3 class="h4">
+                            <strong>01</strong> Выбираете блюда</h3>
+                        <p>Пять вариантов ланча, от горячего с напитком до обеда с супом и салатом.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="h4">
+                            <strong>02</strong> Назначаете время</h3>
+                        <p>Принимаем заказы ежедневно. Укажите время с 7 утра до 11 вечера.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="h4">
+                            <strong>03</strong> Получаете обед</h3>
+                        <p>Суп везём в плотно закрытом стакане, а салат и горячее кладём в разные контейнеры.</p>
+                    </div>
+                </div>
+            </section>
+            <section class="call rounded-4 p-4 p-md-5 d-flex align-items-center justify-content-between flex-wrap gap-3 text-white">
+                <h2 class="fw-bold mb-0">Что сегодня на обед?</h2>
+                <a class="btn btn-light rounded-pill px-4 py-3" href="lunch.html">Перейти к меню</a>
+            </section>
+            <section class="row g-4 py-5" id="footer">
+                <div class="col-md-6">
+                    <h2 class="fw-bold">Связаться с нами</h2>
+                    <p>Москва · ежедневно с 7:00 до 23:00   <a href="tel:+74950000000">+7 (495) 000-00-00</a>
+                    </p>
+                    <p>Учебная форма. Используйте вымышленные данные.</p>
+                </div>
+                <form action="https://httpbin.org/post" method="post" class="col-md-6">
+                    <label class="d-block mb-3">Имя<input class="form-control" name="name" required>
+                    </label>
+                    <label class="d-block mb-3">Электронная почта<input type="email" name="email" class="form-control" required>
+                    </label>
+                    <label class="d-block mb-3">Сообщение<textarea class="form-control" name="message" rows="3" required></textarea>
+                    </label>
+                    <button class="btn btn-success px-4" type="submit">Отправить</button>
+                </form>
+            </section>
+        </main>
+    </body>
+</html>

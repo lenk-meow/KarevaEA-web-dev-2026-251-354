@@ -1,0 +1,27 @@
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.bar {
+    position: sticky;
+    bottom: 10px;
+    background: #e3eedb;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px #14332926;
+}
+.go {
+    font: bold 16px "Nunito", Arial, sans-serif;
+    background: #f1eee9;
+    color: #254637;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 30px;
+    cursor: pointer;
+}
+.go { background: #236043; color: white; }
+.go:hover { background: #163d2b; color: white; }
+button:disabled, .go:not([href]) { opacity: .55; cursor: default; }
+.bar { z-index: 3; }
+@media (max-width: 600px) {
+    .bar { justify-content: center; }
+}

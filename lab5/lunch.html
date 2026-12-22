@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Собрать ланч | Обеденная</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/lunch.css">
+        <link rel="stylesheet" href="css/form.css">
+        <script defer src="js/dishes.js"></script>
+        <script defer src="js/display.js"></script>
+        <script defer src="js/filter.js"></script>
+        <script defer src="js/order.js"></script>
+    </head>
+    <body>
+        <header>
+            <h1>Обед<span>енная</span></h1>
+            <nav>
+                <a href="index.html">О нас</a>
+                <a class="active" aria-current="page" href="lunch.html">Собрать ланч</a>
+                <a href="#footer">Контакты</a>
+            </nav>
+        </header>
+        <main>
+            <section>
+                <h2>Выберите суп</h2>
+                <div class="filters">
+                    <button type="button" data-kind="fish">Рыбный</button>
+                    <button type="button" data-kind="meat">Мясной</button>
+                    <button type="button" data-kind="veg">Вегетарианский</button>
+                </div>
+                <div class="dishes" id="soup"></div>
+            </section>
+            <section>
+                <h2>Выберите главное блюдо</h2>
+                <div class="filters">
+                    <button type="button" data-kind="fish">Рыбное</button>
+                    <button type="button" data-kind="meat">Мясное</button>
+                    <button type="button" data-kind="veg">Вегетарианское</button>
+                </div>
+                <div class="dishes" id="main"></div>
+            </section>
+            <section>
+                <h2>Выберите салат или стартер</h2>
+                <div class="filters">
+                    <button type="button" data-kind="fish">Рыбный</button>
+                    <button type="button" data-kind="meat">Мясной</button>
+                    <button type="button" data-kind="veg">Вегетарианский</button>
+                </div>
+                <div class="dishes" id="salad"></div>
+            </section>
+            <section>
+                <h2>Выберите напиток</h2>
+                <div class="filters">
+                    <button type="button" data-kind="cold">Холодный</button>
+                    <button type="button" data-kind="hot">Горячий</button>
+                </div>
+                <div class="dishes" id="drink"></div>
+            </section>
+            <section>
+                <h2>Выберите десерт</h2>
+                <div class="filters">
+                    <button type="button" data-kind="small">Маленькая порция</button>
+                    <button type="button" data-kind="medium">Средняя порция</button>
+                    <button type="button" data-kind="large">Большая порция</button>
+                </div>
+                <div class="dishes" id="dessert"></div>
+            </section>
+        </main>
+        <section class="checkout">
+            <h2>Сделать заказ</h2>
+            <form id="checkout" method="post" action="https://httpbin.org/post">
+                <div>
+                    <h3>Ваш заказ</h3>
+                    <div id="summary"></div>
+                    <label>Комментарий к заказу<textarea name="comment" rows="4"></textarea>
+                    </label>
+                </div>
+                <div>
+                    <h3>Ваши данные</h3>
+                    <label>Имя<input name="full_name" type="text" required>
+                    </label>
+                    <label>Электронная почта<input type="email" name="email" required>
+                    </label>
+                    <label>
+                        <input type="checkbox" name="subscribe" value="1" checked> Получать новости и акции</label>
+                    <label>Телефон<input type="tel" name="phone" required>
+                    </label>
+                    <label>Адрес доставки в Москве<input type="text" name="delivery_address" required>
+                    </label>
+                    <fieldset>
+                        <legend>Время доставки</legend>
+                        <label>
+                            <input type="radio" name="delivery_type" value="now" required> Как можно скорее</label>
+                        <label>
+                            <input type="radio" name="delivery_type" value="by_time" required> К указанному времени</label>
+                    </fieldset>
+                    <label>Укажите время<input type="time" min="07:00" max="23:00" step="300" name="delivery_time">
+                    </label>
+                    <small>С 7:00 до 23:00 по Москве, шаг 5 минут</small>
+                    <div class="actions">
+                        <button type="reset">Сбросить</button>
+                        <button type="submit">Отправить</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+        <footer id="footer">
+            <p>Москва · ежедневно с 7:00 до 23:00   <a href="tel:+74950000000">+7 (495) 000-00-00</a>
+            </p>
+        </footer>
+    </body>
+</html>
