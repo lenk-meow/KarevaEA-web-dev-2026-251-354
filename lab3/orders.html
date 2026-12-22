@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Заказы | Обеденная</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="lunch.css">
+        <script defer src="menu.js"></script>
+        <script defer src="dishes.js"></script>
+        <script defer src="validate.js"></script>
+        <script defer src="order-page.js"></script>
+        <script defer src="orders.js"></script>
+    </head>
+    <body>
+        <header>
+            <h1>Обед<span>енная</span>
+            </h1>
+            <nav>
+                <a href="landing.html">О нас</a>
+                <a href="index.html">Собрать ланч</a>
+                <a href="order.html">Оформить заказ</a>
+                <a class="active" aria-current="page" href="orders.html">Заказы</a>
+                <a href="#footer">Контакты</a>
+            </nav>
+        </header>
+        <main>
+            <section>
+                <h2>История заказов</h2>
+                <p id="none" hidden>У вас пока нет заказов.</p>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>Дата оформления</th>
+                                <th>Состав заказа</th>
+                                <th>Стоимость</th>
+                                <th>Время доставки</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history"></tbody>
+                    </table>
+                </div>
+            </section>
+            <dialog id="modal"></dialog>
+            <template>
+                <label>Имя<input name="full_name" type="text" required>
+                </label>
+                <label>Электронная почта<input type="email" name="email" required>
+                </label>
+                <label>Телефон<input type="tel" name="phone" required>
+                </label>
+                <label>Адрес доставки в Москве<input type="text" name="delivery_address" required>
+                </label>
+                <fieldset>
+                    <legend>Время доставки</legend>
+                    <label>
+                        <input type="radio" name="delivery_type" value="now" required> Как можно скорее</label>
+                    <label>
+                        <input type="radio" name="delivery_type" value="by_time" required> К указанному времени</label>
+                </fieldset>
+                <label>Укажите время<input type="time" min="07:00" max="23:00" step="300" name="delivery_time">
+                </label>
+                <small>С 7:00 до 23:00 по Москве, шаг 5 минут</small>
+                <label>Комментарий к заказу<textarea name="comment" rows="4"></textarea>
+                </label>
+            </template>
+        </main>
+        <footer id="footer">
+            <p>Москва · ежедневно с 7:00 до 23:00   <a href="tel:+74950000000">+7 (495) 000-00-00</a>
+            </p>
+        </footer>
+    </body>
+</html>
