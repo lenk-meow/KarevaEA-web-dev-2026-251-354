@@ -20,13 +20,6 @@ function updateOrder() {
                 let empty = category === 'drink' ? 'Напиток не выбран' : 'Блюдо не выбрано';
 
                 line.append(label, document.createElement('br'), dish ? dish.name + ' · ' + dish.price + ' ₽' : empty);
-                if (dish) {
-                    const field = document.createElement('input');
-                    field.type = 'hidden';
-                    field.name = category;
-                    field.value = dish.keyword;
-                    line.append(field);
-                }
                 summary.append(line);
             }
             const cost = document.createElement('strong');
@@ -52,14 +45,17 @@ if (form) {
         if (missing(selected)) {
             event.preventDefault();
             notify(missing(selected));
-        } else if (!form.reportValidity()) {
+        } else if (form.reportValidity()) {
+            event.preventDefault();
+            submitOrder();
+        } else {
             event.preventDefault();
         }
     };
 }
 
 async function start() {
-    await loadDishes();
+    if (!await loadDishes()) return;
     renderDishes();
     updateOrder();
 }

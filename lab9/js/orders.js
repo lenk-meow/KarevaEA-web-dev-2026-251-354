@@ -2,7 +2,7 @@ const historyBody = document.querySelector('#history');
 const modal = document.querySelector('#modal');
 
 function contents(row) {
-    return dishes.filter(d => row[dishField(d.category)] === d.id);
+    return dishes.filter(d => Number(row[dishField(d.category)]) === d.id);
 }
 
 function delivery(row) {
@@ -53,7 +53,7 @@ function openOrder(row, title, items, total) {
         const info = document.createElement('p');
         info.textContent = [formatDate(row), row.full_name, row.email, row.phone, row.delivery_address,
             'Доставка — ' + delivery(row), 'Комментарий — ' + (row.comment || 'нет'),
-            'Рассылка — ' + (row.subscribe ? 'да' : 'нет'), '',
+            'Рассылка — ' + (Number(row.subscribe) ? 'да' : 'нет'), '',
             ...items.map(d => d.name + ' · ' + d.price + ' ₽'), 'Итого ' + total + ' ₽'].join('\n');
         box.append(info);
         confirmButton.textContent = 'Ок';

@@ -66,7 +66,7 @@ if (form) {
 }
 
 async function start() {
-    await loadDishes();
+    if (!await loadDishes()) return;
     if (bar || basket) restoreBasket();
     if (!basket) renderDishes();
     updateOrder();
