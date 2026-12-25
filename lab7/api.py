@@ -1,4 +1,4 @@
-"""Локальный сервер сайта и REST API лабораторных 7–10."""
+"""Локальный сервер сайта и REST API лабораторной 7."""
 import json
 import re
 import sqlite3
@@ -9,8 +9,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-DB = ROOT / 'orders.sqlite3'
-MENU = json.loads((ROOT / 'lab10/dishes.json').read_text(encoding='utf-8'))
+DB = Path.home() / '.obedennaya' / (ROOT.name + '.sqlite3')
+MENU = json.loads((ROOT / 'dishes.json').read_text(encoding='utf-8'))
 DISH_FIELDS = {
     d['id']: 'main_course_id' if d['category'] == 'main' else d['category'] + '_id'
     for d in MENU
@@ -140,9 +140,10 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == '__main__':
+    DB.parent.mkdir(exist_ok=True)
     with closing(sqlite3.connect(DB)) as db, db:
         db.execute('CREATE TABLE IF NOT EXISTS orders (id INTEGER PRIMARY KEY AUTOINCREMENT, '
                    'owner TEXT NOT NULL, body TEXT NOT NULL)')
-    with ThreadingHTTPServer(('127.0.0.1', 8000), Handler) as server:
-        print('http://127.0.0.1:8000')
+    with ThreadingHTTPServer(('127.0.0.1', 8007), Handler) as server:
+        print('http://127.0.0.1:8007')
         server.serve_forever()
