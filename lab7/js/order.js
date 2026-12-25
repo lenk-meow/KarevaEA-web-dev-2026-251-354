@@ -61,8 +61,14 @@ async function start() {
 }
 start();
 
-function manageOrders(method, id, data) {
-    return requestApi(id == null ? '/orders' : '/orders/' + id, method, data);
+const ordersKey = 'ordersLab7';
+
+function readOrders() {
+    return JSON.parse(localStorage.getItem(ordersKey) || '[]');
+}
+
+function saveOrders(rows) {
+    localStorage.setItem(ordersKey, JSON.stringify(rows));
 }
 
 function dishField(category) {
@@ -71,6 +77,9 @@ function dishField(category) {
 
 function customerData(element) {
     const data = Object.fromEntries(new FormData(element));
+    for (const key of ['full_name', 'phone', 'delivery_address']) {
+        if (!data[key].trim()) throw new Error('Заполните данные получателя.');
+    }
     if (data.delivery_type === 'now') delete data.delivery_time;
     else {
         const now = new Date().toLocaleTimeString('en-GB', {
@@ -83,18 +92,20 @@ function customerData(element) {
     return data;
 }
 
-async function submitOrder() {
+function submitOrder() {
     const button = form.querySelector('[type=submit]');
     button.disabled = true;
     try {
         const data = customerData(form);
         data.subscribe = Number(form.elements.subscribe.checked);
         for (const dish of Object.values(selected)) data[dishField(dish.category)] = dish.id;
-        await manageOrders('POST', null, data);
+        const rows = readOrders();
+        rows.push({ ...data, id: Date.now(), created_at: new Date().toISOString() });
+        saveOrders(rows);
         for (const name in selected) delete selected[name];
         updateOrder();
         form.reset();
-        notify('Заказ успешно оформлен.');
+        notify('Заказ сохранён в этом браузере.');
     } catch (error) {
         notify('Не удалось сохранить заказ. ' + error.message);
     } finally {

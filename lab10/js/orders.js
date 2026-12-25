@@ -13,9 +13,9 @@ function formatDate(row) {
     return new Date(row.created_at).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' });
 }
 
-async function refreshOrders() {
+function refreshOrders() {
     try {
-        const rows = await manageOrders('GET');
+        const rows = readOrders();
         rows.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
         historyBody.replaceChildren();
         document.querySelector('#none').hidden = rows.length > 0;
@@ -75,17 +75,25 @@ function openOrder(row, title, items, total) {
         editor.onchange();
         confirmButton.textContent = 'Сохранить';
     }
-    editor.onsubmit = async event => {
+    editor.onsubmit = event => {
         event.preventDefault();
         if (title === 'Подробнее') return modal.close();
         confirmButton.disabled = true;
         try {
             const remove = title === 'Удаление';
-            if (remove) await manageOrders('DELETE', row.id);
-            else await manageOrders('PUT', row.id, customerData(editor));
+            const rows = readOrders();
+            const index = rows.findIndex(item => item.id === row.id);
+            if (index < 0) throw new Error('Заказ больше не существует.');
+            if (remove) rows.splice(index, 1);
+            else {
+                const changes = customerData(editor);
+                Object.assign(rows[index], changes);
+                if (changes.delivery_type === 'now') delete rows[index].delivery_time;
+            }
+            saveOrders(rows);
             modal.close();
             notify(remove ? 'Заказ удалён' : 'Заказ успешно изменён');
-            await refreshOrders();
+            refreshOrders();
         } catch (error) {
             editor.querySelector('.error').textContent = error.message;
         } finally {
