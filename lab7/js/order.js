@@ -61,16 +61,6 @@ async function start() {
 }
 start();
 
-const ordersKey = 'ordersLab7';
-
-function readOrders() {
-    return JSON.parse(localStorage.getItem(ordersKey) || '[]');
-}
-
-function saveOrders(rows) {
-    localStorage.setItem(ordersKey, JSON.stringify(rows));
-}
-
 function dishField(category) {
     return category === 'main' ? 'main_course_id' : category + '_id';
 }
@@ -92,20 +82,18 @@ function customerData(element) {
     return data;
 }
 
-function submitOrder() {
+async function submitOrder() {
     const button = form.querySelector('[type=submit]');
     button.disabled = true;
     try {
         const data = customerData(form);
         data.subscribe = Number(form.elements.subscribe.checked);
         for (const dish of Object.values(selected)) data[dishField(dish.category)] = dish.id;
-        const rows = readOrders();
-        rows.push({ ...data, id: Date.now(), created_at: new Date().toISOString() });
-        saveOrders(rows);
+        const saved = await requestOrders('POST', null, data);
         for (const name in selected) delete selected[name];
         updateOrder();
         form.reset();
-        notify('Заказ сохранён в этом браузере.');
+        notify('Заказ № ' + saved.id + ' оформлен.');
     } catch (error) {
         notify('Не удалось сохранить заказ. ' + error.message);
     } finally {

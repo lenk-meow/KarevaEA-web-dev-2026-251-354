@@ -8,10 +8,16 @@ function missing({ soup, main, salad, drink, dessert }) {
     return '';
 }
 
-function notify(message) {
+function notify(message, showHistory = false) {
     const dialog = document.createElement('dialog');
     dialog.innerHTML = '<p></p><button>Окей</button>';
     dialog.querySelector('p').textContent = message;
+    if (showHistory) {
+        const link = document.createElement('a');
+        link.href = 'orders.html';
+        link.textContent = 'Посмотреть заказы';
+        dialog.querySelector('p').append(' ', link);
+    }
     dialog.querySelector('button').onclick = () => dialog.close();
     dialog.onclose = () => dialog.remove();
     document.body.append(dialog);

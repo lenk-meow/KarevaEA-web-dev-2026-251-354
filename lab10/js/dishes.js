@@ -10,7 +10,7 @@ let dishes = [];
 
 async function loadDishes() {
     try {
-        const response = await fetch('./dishes.json');
+        const response = await fetch('./api.json');
         if (!response.ok) throw new Error('Ошибка загрузки: ' + response.status);
         const menu = await response.json();
         if (!Array.isArray(menu) || !menu.length) throw new Error('Меню недоступно.');
